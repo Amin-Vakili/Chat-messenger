@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>پیام‌رسان</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <main class="layout">
+      
+      <!-- ستون چپ: لیست کاربران آنلاین -->
+      <aside class="sidebar">
+        <header class="sidebar-header">کاربران آنلاین</header>
+        <div id="usersList" class="users-list"></div>
+      </aside>
+      
+      <!-- ستون وسط: اتاق عمومی -->
+      <section class="chat">
+        <header class="chat-header">
+          <div>
+            <div id="chatTitle" class="chat-title">اتاق عمومی</div>
+            <div id="chatSubtitle" class="chat-subtitle">پیام‌ها برای همه قابل مشاهده است</div>
+          </div>
+          <div class="me-id">
+            <input id="usernameInput" type="text" placeholder="نام کاربری خود را وارد کنید" />
+            <button id="setUsernameBtn" class="btn btn-primary">تایید</button>
+            <span id="meId" class="value">—</span>
+          </div>
+        </header>
+
+        <section id="messages" class="messages"></section>
+
+        <footer class="composer">
+          <input id="messageInput" type="text" placeholder="پیام عمومی..." disabled />
+          <button id="sendBtn" class="btn btn-primary" disabled>ارسال عمومی</button>
+        </footer>
+      </section>
+      
+      <!-- ستون راست: گفتگوی خصوصی -->
+      <aside class="private-section">
+        <header class="private-header">
+          <div id="privateTitle">گفتگوی خصوصی</div>
+          <div id="privateSubtitle">با وارد کردن کلید مقصد، پیام خصوصی بفرستید</div>
+        </header>
+        <div id="privateMessages"></div>
+        <footer class="composer">
+          <input id="privateTo" type="text" placeholder="کلید مقصد..." disabled />
+          <input id="privateInput" type="text" placeholder="پیام خصوصی..." disabled />
+          <button id="sendPrivateBtn" class="btn btn-primary" disabled>ارسال خصوصی</button>
+        </footer>
+      </aside>
+      
+    </main>
+    
+    <!-- پنل پروفایل کاربر -->
+    <section id="profilePanel" class="profile-panel" style="display:none;" data-user-id="">
+      <header class="profile-header">
+        پروفایل کاربر
+        <button id="closeProfileBtn" class="btn btn-secondary">✖</button>
+      </header>
+      <div id="profileName" class="profile-name">—</div>
+      <div id="profileStatus" class="profile-status">—</div>
+      <div id="profileBio" class="profile-bio">—</div>
+      
+      <div class="profile-edit">
+        <label>وضعیت:</label>
+        <select id="statusSelect">
+          <option value="free">آزاد</option>
+          <option value="busy">مشغول</option>
+        </select>
+        <button id="setStatusBtn" class="btn btn-primary">ذخیره وضعیت</button>
+      </div>
+      
+      <div class="profile-edit">
+        <label>بیوگرافی:</label>
+        <textarea id="bioInput" rows="3" placeholder="بیوگرافی خود را وارد کنید"></textarea>
+        <button id="setBioBtn" class="btn btn-primary">ذخیره بیوگرافی</button>
+      </div>
+    </section>
+    
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
